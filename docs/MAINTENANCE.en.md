@@ -61,6 +61,7 @@ The recycle bin also keeps files on disk. Deleting or restoring long-form chapte
 | Problem | Check |
 |---|---|
 | Cannot connect | Run the start launcher or `voice start`; read `runtime/logs/server.log`. Resolve port conflicts in configuration instead of starting duplicate workers. |
+| Bind denied / WinError 10013 | Windows may reserve the configured port. Check `netsh interface ipv4 show excludedportrange protocol=tcp`, change `port` in `config/platform.json`, and run the launcher again to open the new address. Keep system exclusions and the firewall in place. |
 | Out of VRAM | Stop or unload this platform's work and close other GPU applications yourself if needed. Keep the failed task and retry. |
 | Unexpected speed or emotion | These are approximate controls. Adjust the description or compare more candidates by listening. |
 | Voice drift in long text | Use a confirmed reference and the same model/settings. Check prosody across segment boundaries manually. |

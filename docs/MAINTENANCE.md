@@ -42,6 +42,7 @@ bin\voice.cmd backup
 ## 常见问题
 
 - 连接失败：先 `voice start`，查看 runtime/logs/server.log。端口冲突通过统一配置修改，不重复开启 worker。
+- 启动时报 `WinError 10013` 或端口绑定被拒绝：Windows 可能保留了该端口。用 `netsh interface ipv4 show excludedportrange protocol=tcp` 查看范围，在 `config/platform.json` 修改 `port` 后重新运行启动脚本；它会打开新地址。无需删除系统保留项或关闭防火墙。
 - 显存不足：先停止或卸载本平台任务，手动关闭其他占用；平台不会擅自停止别的软件。保留失败任务并重试。
 - 语速或情绪不符合：自然语言为近似控制，调整描述或增加候选并试听，不将它包装为精确参数。
 - 长文漂移：选择已确认参考、相同模型与配置；段间韵律仍需人工检查。

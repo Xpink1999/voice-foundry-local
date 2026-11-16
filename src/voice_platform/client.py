@@ -54,6 +54,7 @@ class Client:
                 raise ValueError("指定的远程服务不可用，不自动启动本地服务")
         log_dir = Path(self.config["log_dir"])
         with (log_dir / "server.log").open("ab") as log:
+            log_start = log.tell()
             options = dict(stdout=log, stderr=log, stdin=subprocess.DEVNULL, cwd=self.config["root"])
             if os.name == "nt":
                 options["creationflags"] = subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP
@@ -62,8 +63,17 @@ class Client:
             process = subprocess.Popen([sys.executable, "-m", "voice_platform.server"], **options)
         deadline = time.monotonic() + 20
         while time.monotonic() < deadline:
-            if process.poll() is not None:
-                raise ValueError(f"服务启动失败，请查看 {log_dir / 'server.log'}")
+            exit_code = process.poll()
+            if exit_code is not None:
+                with (log_dir / 'server.log').open('rb') as log:
+                    end = log.seek(0, os.SEEK_END)
+                    log.seek(max(log_start, end - 8192))
+                    lines = [line.strip() for line in log.read().decode('utf-8', errors='replace').splitlines() if line.strip()]
+                detail = next((line for line in reversed(lines) if 'ERROR:' in line), lines[-1] if lines else f'进程退出码 {exit_code}')
+                advice = ''
+                if 'error while attempting to bind' in detail:
+                    advice = f"\n端口 {self.config['port']} 无法绑定。检查端口占用或系统端口保留范围，并在 {self.config['config_path']} 中修改 port。"
+                raise ValueError(f"服务启动失败：{detail}{advice}\n日志：{log_dir / 'server.log'}")
             time.sleep(0.2)
             try:
                 self.request("GET", "/health", timeout=1)

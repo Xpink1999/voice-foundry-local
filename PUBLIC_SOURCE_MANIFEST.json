@@ -158,23 +158,23 @@
     },
     {
       "path": "docs/MAINTENANCE.en.md",
-      "bytes": 7910,
-      "sha256": "b34ba6ae339ed7c17e8f2fda2f3d2cddc8158263c49e0446b4504767b33c664a"
+      "bytes": 8195,
+      "sha256": "2969d52f23c5325ce1b46537601bef775b1d3d13c8dedc500b6d1a71d6aaac15"
     },
     {
       "path": "docs/MAINTENANCE.ja.md",
-      "bytes": 9163,
-      "sha256": "70ee7f600f9e1e1bd9e252535e70ab3b8dca88f374f597f50bbef5721ec48a77"
+      "bytes": 9562,
+      "sha256": "b41fcecbc94cb95fb58853c299405746e20fd9df6c2e870e2cc088432196a127"
     },
     {
       "path": "docs/MAINTENANCE.ko.md",
-      "bytes": 9024,
-      "sha256": "3b08c81d0f3ff9249dcbce3d4bd0890c9c5fce0625b598c1ff778c58846c7745"
+      "bytes": 9384,
+      "sha256": "653d22e9ee8d5b2e5c2dcd7fb4f43278f688469108c35a4b1b42d3e07556e1a6"
     },
     {
       "path": "docs/MAINTENANCE.md",
-      "bytes": 6908,
-      "sha256": "4066fff0b7a565167db4143d13819ca0d22308efedc0bf82d9022d7d2cdfeef2"
+      "bytes": 7224,
+      "sha256": "63457c6d484063645b57e171a08d0d0e5757ac456e3491b22716e0bd2ab4356c"
     },
     {
       "path": "docs/MODULES.md",
@@ -1698,8 +1698,8 @@
     },
     {
       "path": "src/voice_platform/client.py",
-      "bytes": 5734,
-      "sha256": "de06739bc53cf13dd88ada2d6ee4e3184dbb0be78f2fd6ca31cc550ceaf09735"
+      "bytes": 6535,
+      "sha256": "8920b2d9ce354aead7287e3ff6067f280ef410472748ee97e97c1a5a446c3cbe"
     },
     {
       "path": "src/voice_platform/config.py",
@@ -1923,8 +1923,8 @@
     },
     {
       "path": "tests/test_installation.py",
-      "bytes": 7656,
-      "sha256": "4eb4bffb62c537928cf98cdbf0ea22142ccd0880b29d311fdac2bd9d97e6aade"
+      "bytes": 9050,
+      "sha256": "61c79b27ddfa031287a03947b1d9a77c988ece7929e5b0205d087dff372158f0"
     },
     {
       "path": "tests/test_job_batch_scope.py",

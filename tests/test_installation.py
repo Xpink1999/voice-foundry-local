@@ -120,6 +120,38 @@ def test_unrelated_service_on_the_same_port_is_rejected(monkeypatch, cfg):
     assert calls == ['GET']
 
 
+@pytest.mark.parametrize('failure', [
+    "ERROR: [Errno 13] error while attempting to bind on address ('127.0.0.1', 8961): access denied",
+    'RuntimeError: dependency is missing',
+    '',
+])
+def test_startup_failure_reports_only_the_current_attempt(monkeypatch, cfg, failure):
+    log_path = Path(cfg['log_dir'])/'server.log'
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    log_path.write_text('ERROR: stale error from yesterday\n', encoding='utf-8')
+    client = connected(monkeypatch, cfg, lambda r: (_ for _ in ()).throw(httpx.ConnectError('not running')))
+    class Exited:
+        def poll(self):
+            return 1
+    def spawn(*args, **kwargs):
+        kwargs['stderr'].write((failure + '\n').encode('utf-8'))
+        if failure.startswith('ERROR:'):
+            kwargs['stderr'].write(b'INFO: Application shutdown complete.\n')
+        kwargs['stderr'].flush()
+        return Exited()
+    monkeypatch.setattr('voice_platform.client.subprocess.Popen', spawn)
+    with pytest.raises(ValueError) as error:
+        client.ensure_running()
+    message = str(error.value)
+    assert 'stale error' not in message
+    assert (failure if failure else '进程退出码 1') in message
+    assert str(log_path) in message
+    if 'attempting to bind' in failure:
+        assert str(cfg['config_path']) in message
+        assert str(cfg['port']) in message
+    client.http.close()
+
+
 def test_model_load_failure_releases_partial_state_and_retry_loads_again(client, monkeypatch):
     from .test_platform import wait
     engine = client.app.state.platform.engines['test']
