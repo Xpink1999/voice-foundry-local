@@ -94,6 +94,14 @@ It adds this installation's `bin` directory to the current user's PATH and regis
 
 Open a new terminal to use `voice`. Restart Codex or reconnect MCP to discover the tools. If you only need the global CLI, manually add this installation's full `bin` path to user PATH instead of running the script. The WebUI and API work independently.
 
+### Claude Desktop and Claude Code
+
+Quit Claude Desktop and any local Claude Code sessions. From the Voice Foundry installation directory, run `bin\register-claude.cmd` to register both clients for the current user. Pass `desktop` or `code` to register just one. Reopen Claude Desktop and look for `voice-foundry` under Connectors. In local Claude Code, use `/mcp` or run `claude mcp get voice-foundry`. Install and sign in to each client separately.
+
+Try: “Use Voice Foundry to turn ‘This is a test recording’ into a calm narration. Wait for it and give me a playback link.” The first call starts the voice service if needed. To save a draft, ask Claude to export a draft WAV to a local directory you specify. Listen and approve in the WebUI before exporting a final copy.
+
+Claude Code can also run `voice models` and `voice generate "This is a test recording." --wait` in a terminal. If `voice` is missing from PATH, use the full path to `bin\voice.cmd` in the installation. The CLI and local MCP share the voice library and jobs. Claude web and cloud sessions cannot reach the local MCP server.
+
 ## Configuration and remote access
 
 Empty `VOICE_PLATFORM_CONFIG` and `VOICE_PLATFORM_URL` values use this installation’s configuration and local address. They are not treated as a file path or an explicit remote service. Set a complete URL only when intentionally selecting another service.

@@ -94,6 +94,14 @@ powershell -ExecutionPolicy Bypass -File .\scripts\register-global.ps1
 
 新しいターミナルで `voice` を使用できます。Codex を再起動するか MCP に再接続するとツールを検出できます。グローバル CLI だけが必要なら、このスクリプトを使わず、インストール先の `bin` の絶対パスをユーザー PATH に追加してください。WebUI と API は独立して使用できます。
 
+### Claude Desktop と Claude Code
+
+Claude Desktop とローカルの Claude Code セッションを終了します。Voice Foundry のインストール先で `bin\register-claude.cmd` を実行すると、現在のユーザーに両方のクライアントを登録できます。片方だけなら `desktop` または `code` を指定します。再起動後、Claude Desktop は「コネクタ」、Claude Code は `/mcp` または `claude mcp get voice-foundry` で確認します。各クライアントのインストールとログインは別途必要です。
+
+「Voice Foundry で『これは試聴用の録音です』を落ち着いた声で読み上げて、できたら試聴リンクをください」と頼めます。初回のツール呼び出しで必要に応じてサービスが起動します。下書きは指定したローカルフォルダーへ WAV で保存できます。正式な書き出しの前に WebUI で試聴し、承認してください。
+
+Claude Code のターミナルでは `voice models` や `voice generate "これは試聴用の録音です。" --wait` も使えます。PATH に `voice` がない場合は、インストール先の `bin\voice.cmd` を絶対パスで指定します。CLI とローカル MCP は音声ライブラリとタスクを共有します。Web 版とクラウドセッションからローカル MCP には接続できません。
+
 ## 設定とリモートアクセス
 
 `VOICE_PLATFORM_CONFIG` と `VOICE_PLATFORM_URL` が空なら、このインストールの設定とローカルアドレスを使います。空値をファイルパスや外部サービス指定として扱いません。別のサービスを選ぶときだけ完全な URL を指定してください。

@@ -5,7 +5,15 @@ from functools import lru_cache
 from pathlib import Path
 import json
 
-mcp = FastMCP("voice-foundry", instructions="独立本地语音生产平台；所有项目共用此服务。先查模型能力和音色。情绪、语速、风格为近似控制。生成结果默认待审核，工具不能代替用户试听审核；正式导出仅允许人工批准结果。")
+mcp = FastMCP("voice-foundry", instructions=(
+    "Voice Foundry creates local voice assets: narration, character dialogue, and long-form dubbing. "
+    "The first production tool call starts the shared service if needed. Check voice_models for "
+    "available capabilities and voice_library for reusable voices. For a short script, submit with "
+    "voice_generate or voice_batch, check voice_job for status and result IDs, then use voice_result "
+    "to return the local audio link. Report pending work as pending and reuse its task ID. "
+    "Style, emotion and pace are approximate. Human review is required for final exports. Use a draft "
+    "export only when requested, and write exports only to a directory specified by the user."
+))
 
 @lru_cache(maxsize=1)
 def _client():

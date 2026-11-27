@@ -94,6 +94,14 @@ powershell -ExecutionPolicy Bypass -File .\scripts\register-global.ps1
 
 注册后新开终端可使用 `voice`。重启 Codex 或重新连接 MCP 后可发现工具。如果只需要全局 CLI，可自行将本安装的 `bin` 完整路径加入用户 PATH，不必执行此脚本。WebUI 和 API 可独立使用。
 
+### Claude Desktop 与 Claude Code
+
+先退出 Claude Desktop 和本机 Claude Code 会话。在 Voice Foundry 安装目录运行 `bin\register-claude.cmd`，为当前用户注册两个客户端。加 `desktop` 或 `code` 可只注册其中一个。重新打开 Claude Desktop，在对话的「连接器」中查看 `voice-foundry`；本机 Claude Code 可用 `/mcp` 或 `claude mcp get voice-foundry` 检查。客户端需要单独安装并登录。
+
+可直接说：“用 Voice Foundry 把‘这里是试音，请确认收听。’做成一段沉稳的中文旁白。等生成完成后给我试听链接。”首次调用会按需启动语音服务。要保存草稿，可让 Claude 把 WAV 草稿导出到你指定的本机目录。正式导出前在 WebUI 试听并批准。
+
+Claude Code 也可在终端运行 `voice models` 和 `voice generate "这里是试音。" --wait`。如果 `voice` 不在 PATH 中，用安装目录下 `bin\voice.cmd` 的完整路径。CLI 和本地 MCP 共用同一套音色库和任务；网页或云端 Claude 会话无法连接本机 MCP。
+
 ## 配置与远程访问
 
 `VOICE_PLATFORM_CONFIG` 或 `VOICE_PLATFORM_URL` 为空时使用本目录配置和本机地址，不会把空值当成文件路径或远程服务。需要连接另一服务时再填写完整 URL。

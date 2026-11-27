@@ -17,6 +17,11 @@
       "sha256": "95fafda4b1e4270a153114e4b189bf3a30fda035285dc265137510df100a79db"
     },
     {
+      "path": "bin/register-claude.cmd",
+      "bytes": 274,
+      "sha256": "07297d1d31195585b6168cfa6c2abba1e602891a51158e82022f1f0d594b6696"
+    },
+    {
       "path": "bin/voice.cmd",
       "bytes": 374,
       "sha256": "f23186f9eb6fc75265738572efe20cbeb4d0c43372b51dae0ce55513317186e8"
@@ -108,23 +113,23 @@
     },
     {
       "path": "docs/INSTALL.en.md",
-      "bytes": 8320,
-      "sha256": "5b8e4100a5f51ad0de3b3a637fa5ac19b3eaceee7b12093eadf7eefad83e0469"
+      "bytes": 9427,
+      "sha256": "091f9ece1787b8dead78192f486462a7db03c7f96e09d2e8abfbaf4fe62fc8d9"
     },
     {
       "path": "docs/INSTALL.ja.md",
-      "bytes": 9960,
-      "sha256": "bbb7d767e1a8462a67f2f43d975944e450de2424700dec1b8c8e634be36d3bd1"
+      "bytes": 11368,
+      "sha256": "70d22b034f6e4179bd342074cc8b18a0eb1525b5b2d6abc51409ccaeb9e397fa"
     },
     {
       "path": "docs/INSTALL.ko.md",
-      "bytes": 9313,
-      "sha256": "8cdc9e7089577999c6ac1e78ba16ac71d8c7296c45f52d192e11b21bc23303d0"
+      "bytes": 10642,
+      "sha256": "618440b8800603bdb1d70245742abb94e3a44482e9cfc235353ec2370eff6a0b"
     },
     {
       "path": "docs/INSTALL.md",
-      "bytes": 7475,
-      "sha256": "9eb2eab5e373bd9abc946e3dd3686efcebbde08845aef369c3fceeced00c269d"
+      "bytes": 8550,
+      "sha256": "e1e65806af09e9b60de849f153ea7906e1630ac75aa14a36fc9c940584809200"
     },
     {
       "path": "docs/INSTALLATION_REVIEW.md",
@@ -1622,6 +1627,11 @@
       "sha256": "1f1a1d89dce3ca834529839561e1610251fd72d543ee8defe6487e716b382e57"
     },
     {
+      "path": "scripts/register-claude.py",
+      "bytes": 4249,
+      "sha256": "53ec206518336ec755427f7249464484a6a4d2f6f5c5bb181ca10cc730f16dff"
+    },
+    {
       "path": "scripts/register-global.ps1",
       "bytes": 1306,
       "sha256": "3398886445bb9c08b59732eaf148b423c850f39f704b2e3e4e37a854aeb67c24"
@@ -1748,8 +1758,8 @@
     },
     {
       "path": "src/voice_platform/mcp_server.py",
-      "bytes": 22580,
-      "sha256": "bbd957c46349276742b60c530071a21d5fd6ff6480a88ea4771dee45b1b4cb22"
+      "bytes": 23032,
+      "sha256": "f19d6e15bbd1acc235b7fcc53c23cf3fde7ea655fde5e094018ea5796ef63a19"
     },
     {
       "path": "src/voice_platform/process_engine.py",
@@ -1905,6 +1915,11 @@
       "path": "tests/test_backend_audit.py",
       "bytes": 9733,
       "sha256": "dde320bfe0ba3042c55c0c74b0b3cb57cb4e1252781c427247eadd2cd89a2136"
+    },
+    {
+      "path": "tests/test_claude_registration.py",
+      "bytes": 2086,
+      "sha256": "3b564372eb0f5bea89358c89dc2e6a24a7cd7f15644b311fcaa2e4fb1e1f0693"
     },
     {
       "path": "tests/test_client_contracts.py",

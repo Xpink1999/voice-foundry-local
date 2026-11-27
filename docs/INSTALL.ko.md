@@ -94,6 +94,14 @@ powershell -ExecutionPolicy Bypass -File .\scripts\register-global.ps1
 
 새 터미널을 열면 `voice`를 사용할 수 있습니다. Codex를 다시 시작하거나 MCP에 재연결하면 도구를 찾을 수 있습니다. 전역 CLI만 필요하면 스크립트 대신 설치된 `bin`의 전체 경로를 사용자 PATH에 직접 추가하세요. WebUI와 API는 독립적으로 사용할 수 있습니다.
 
+### Claude Desktop과 Claude Code
+
+Claude Desktop과 로컬 Claude Code 세션을 종료합니다. Voice Foundry 설치 폴더에서 `bin\register-claude.cmd`를 실행하면 현재 사용자에 두 클라이언트를 등록합니다. `desktop` 또는 `code`를 지정하면 하나만 등록합니다. 다시 연 뒤 Claude Desktop의 커넥터 메뉴에서 `voice-foundry`를 찾으세요. 로컬 Claude Code에서는 `/mcp` 또는 `claude mcp get voice-foundry`로 확인합니다. 클라이언트 설치와 로그인은 별도로 필요합니다.
+
+“Voice Foundry로 ‘이것은 테스트 녹음입니다’를 차분하게 읽고, 생성이 끝나면 미리 듣기 링크를 줘”라고 요청할 수 있습니다. 첫 도구 호출 시 필요하면 음성 서비스가 시작됩니다. 지정한 로컬 폴더에 WAV 초안을 저장할 수 있습니다. 정식으로 내보내기 전에 WebUI에서 듣고 승인하세요.
+
+Claude Code의 터미널에서도 `voice models`나 `voice generate "이것은 테스트 녹음입니다." --wait`를 실행할 수 있습니다. PATH에 `voice`가 없으면 설치 폴더의 `bin\voice.cmd` 전체 경로를 사용하세요. CLI와 로컬 MCP는 음색 라이브러리와 작업을 공유합니다. 웹과 클라우드 Claude 세션은 로컬 MCP에 연결할 수 없습니다.
+
 ## 설정과 원격 접속
 
 `VOICE_PLATFORM_CONFIG`와 `VOICE_PLATFORM_URL`이 비어 있으면 이 설치의 설정과 로컬 주소를 사용합니다. 빈 값을 파일 경로나 원격 서비스 지정으로 해석하지 않습니다. 다른 서비스에 연결할 때만 전체 URL을 지정하세요.
