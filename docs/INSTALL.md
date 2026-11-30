@@ -102,6 +102,12 @@ powershell -ExecutionPolicy Bypass -File .\scripts\register-global.ps1
 
 Claude Code 也可在终端运行 `voice models` 和 `voice generate "这里是试音。" --wait`。如果 `voice` 不在 PATH 中，用安装目录下 `bin\voice.cmd` 的完整路径。CLI 和本地 MCP 共用同一套音色库和任务；网页或云端 Claude 会话无法连接本机 MCP。
 
+### Antigravity
+
+在 Voice Foundry 安装目录运行 `bin\register-antigravity.cmd`，会在当前用户的 `~/.gemini/config/plugins/voice-foundry` 下注册全局插件，同时接入本机 `voice-foundry` MCP 服务器和自然语言配音技能（`SKILL.md`）。若需要覆盖已有同名安装路径，可附加 `--force`。
+
+注册完成后，Antigravity 会在任意工作区自动发现该插件及其全部语音工具，可在自定义插件页面随时启用或关闭。直接用自然语言提出需求即可，例如：“用沉稳温暖的男声念一段中文开场白，生成后给我试听链接”或“看看音色库里有哪些声音，用它给这几句台词批量配音”。首次调用会按需启动本地语音服务；导出到本机目录时需明确指定路径，正式导出前仍在 WebUI 试听批准。
+
 ## 配置与远程访问
 
 `VOICE_PLATFORM_CONFIG` 或 `VOICE_PLATFORM_URL` 为空时使用本目录配置和本机地址，不会把空值当成文件路径或远程服务。需要连接另一服务时再填写完整 URL。

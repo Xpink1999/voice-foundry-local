@@ -17,6 +17,11 @@
       "sha256": "95fafda4b1e4270a153114e4b189bf3a30fda035285dc265137510df100a79db"
     },
     {
+      "path": "bin/register-antigravity.cmd",
+      "bytes": 279,
+      "sha256": "6ae68521263c647de6128ce1a640ced17b1b5928666e1a692493a441e510643a"
+    },
+    {
       "path": "bin/register-claude.cmd",
       "bytes": 274,
       "sha256": "07297d1d31195585b6168cfa6c2abba1e602891a51158e82022f1f0d594b6696"
@@ -113,23 +118,23 @@
     },
     {
       "path": "docs/INSTALL.en.md",
-      "bytes": 9427,
-      "sha256": "091f9ece1787b8dead78192f486462a7db03c7f96e09d2e8abfbaf4fe62fc8d9"
+      "bytes": 10322,
+      "sha256": "a95ecf46ebd5d058615005a490b814d8267cb5dad56bcebdc9c260d5b0892fc1"
     },
     {
       "path": "docs/INSTALL.ja.md",
-      "bytes": 11368,
-      "sha256": "70d22b034f6e4179bd342074cc8b18a0eb1525b5b2d6abc51409ccaeb9e397fa"
+      "bytes": 12377,
+      "sha256": "9f6218a7ba943d21c01243ef5f656e62fa7de905f09521409606371d823505e0"
     },
     {
       "path": "docs/INSTALL.ko.md",
-      "bytes": 10642,
-      "sha256": "618440b8800603bdb1d70245742abb94e3a44482e9cfc235353ec2370eff6a0b"
+      "bytes": 11584,
+      "sha256": "f98bd20230e6b661535d2e9a227d47758fba4c4b3a74742e51af8240c7fa77d7"
     },
     {
       "path": "docs/INSTALL.md",
-      "bytes": 8550,
-      "sha256": "e1e65806af09e9b60de849f153ea7906e1630ac75aa14a36fc9c940584809200"
+      "bytes": 9394,
+      "sha256": "ccec9e402cc9115e6e6b7924f983cce822b575f1172d3468ac542b49a4f820a4"
     },
     {
       "path": "docs/INSTALLATION_REVIEW.md",
@@ -1627,6 +1632,11 @@
       "sha256": "1f1a1d89dce3ca834529839561e1610251fd72d543ee8defe6487e716b382e57"
     },
     {
+      "path": "scripts/register-antigravity.py",
+      "bytes": 15080,
+      "sha256": "deff189ac47cf34cdcff192077f551b9bb7a45cd3824fe13afe6723a00a1e73b"
+    },
+    {
       "path": "scripts/register-claude.py",
       "bytes": 4249,
       "sha256": "53ec206518336ec755427f7249464484a6a4d2f6f5c5bb181ca10cc730f16dff"
@@ -1900,6 +1910,11 @@
       "path": "tests/reference-library-ui.test.cjs",
       "bytes": 6543,
       "sha256": "de69439e43d623aa0baa90a640b6090c485b035a7eda6518a137553c59e9c158"
+    },
+    {
+      "path": "tests/test_antigravity_registration.py",
+      "bytes": 3912,
+      "sha256": "8a45694f3c8b410e7198b245b2c36b90425cacd497df3c07e969d1315de63b60"
     },
     {
       "path": "tests/test_archive.py",

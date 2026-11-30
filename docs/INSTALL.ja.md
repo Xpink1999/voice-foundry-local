@@ -102,6 +102,12 @@ Claude Desktop とローカルの Claude Code セッションを終了します�
 
 Claude Code のターミナルでは `voice models` や `voice generate "これは試聴用の録音です。" --wait` も使えます。PATH に `voice` がない場合は、インストール先の `bin\voice.cmd` を絶対パスで指定します。CLI とローカル MCP は音声ライブラリとタスクを共有します。Web 版とクラウドセッションからローカル MCP には接続できません。
 
+### Antigravity
+
+Voice Foundry のインストール先で `bin\register-antigravity.cmd` を実行すると、現在のユーザーの `~/.gemini/config/plugins/voice-foundry` にグローバルプラグインを登録します。このプラグインにはローカルの `voice-foundry` MCP サーバーと自然言語読み上げ用スキル（`SKILL.md`）が含まれます。既存の別パス設定を上書きする場合は `--force` を付けます。
+
+登録後、Antigravity はすべてのワークスペースでプラグインと MCP ツールを自動検出し、カスタマイズ画面から有効・無効を切り替えられます。「落ち着いた温かい声でこの導入文を読み上げて、試聴リンクをください」のように自然言語で依頼できます。初回呼び出し時に必要に応じてローカルサービスが起動します。書き出し先は明示的に指定し、正式書き出しの前に WebUI で試聴・承認してください。
+
 ## 設定とリモートアクセス
 
 `VOICE_PLATFORM_CONFIG` と `VOICE_PLATFORM_URL` が空なら、このインストールの設定とローカルアドレスを使います。空値をファイルパスや外部サービス指定として扱いません。別のサービスを選ぶときだけ完全な URL を指定してください。

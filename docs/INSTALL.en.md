@@ -102,6 +102,12 @@ Try: “Use Voice Foundry to turn ‘This is a test recording’ into a calm nar
 
 Claude Code can also run `voice models` and `voice generate "This is a test recording." --wait` in a terminal. If `voice` is missing from PATH, use the full path to `bin\voice.cmd` in the installation. The CLI and local MCP share the voice library and jobs. Claude web and cloud sessions cannot reach the local MCP server.
 
+### Antigravity
+
+From the Voice Foundry installation directory, run `bin\register-antigravity.cmd` to install a global Antigravity plugin under `~/.gemini/config/plugins/voice-foundry`. The plugin bundles both the local `voice-foundry` MCP server and a natural-language dubbing skill (`SKILL.md`). Pass `--force` if you need to update an existing conflicting installation path.
+
+Once registered, Antigravity automatically discovers the plugin and its MCP tools across all workspaces, and you can toggle it in the Customizations UI. Ask in natural language, such as: “Generate a warm, calm narration for this opening line and give me a playback link” or “List my saved voices and batch-dub these character lines.” The first call starts the local voice service on demand. Specify a target directory explicitly for exports, and review and approve audio in the WebUI before formal exports.
+
 ## Configuration and remote access
 
 Empty `VOICE_PLATFORM_CONFIG` and `VOICE_PLATFORM_URL` values use this installation’s configuration and local address. They are not treated as a file path or an explicit remote service. Set a complete URL only when intentionally selecting another service.

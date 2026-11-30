@@ -102,6 +102,12 @@ Claude Desktop과 로컬 Claude Code 세션을 종료합니다. Voice Foundry �
 
 Claude Code의 터미널에서도 `voice models`나 `voice generate "이것은 테스트 녹음입니다." --wait`를 실행할 수 있습니다. PATH에 `voice`가 없으면 설치 폴더의 `bin\voice.cmd` 전체 경로를 사용하세요. CLI와 로컬 MCP는 음색 라이브러리와 작업을 공유합니다. 웹과 클라우드 Claude 세션은 로컬 MCP에 연결할 수 없습니다.
 
+### Antigravity
+
+Voice Foundry 설치 폴더에서 `bin\register-antigravity.cmd`를 실행하면 현재 사용자의 `~/.gemini/config/plugins/voice-foundry`에 전역 플러그인이 등록됩니다. 플러그인에는 로컬 `voice-foundry` MCP 서버와 자연어 더빙 스킬(`SKILL.md`)이 함께 포함됩니다. 다른 설치 경로로 이미 등록된 항목을 덮어쓰려면 `--force`를 함께 지정하세요.
+
+등록 후 Antigravity는 모든 작업 공간에서 플러그인과 MCP 도구를 자동으로 인식하며, 사용자 지정 화면에서 켜거나 끌 수 있습니다. “차분하고 따뜻한 목소리로 이 도입 대사를 생성하고 미리 듣기 링크를 줘”처럼 자연어로 요청하면 됩니다. 첫 호출 시 필요하면 로컬 음성 서비스가 자동으로 시작됩니다. 내보낼 로컬 폴더는 직접 지정하고, 정식 내보내기 전에 WebUI에서 듣고 승인하세요.
+
 ## 설정과 원격 접속
 
 `VOICE_PLATFORM_CONFIG`와 `VOICE_PLATFORM_URL`이 비어 있으면 이 설치의 설정과 로컬 주소를 사용합니다. 빈 값을 파일 경로나 원격 서비스 지정으로 해석하지 않습니다. 다른 서비스에 연결할 때만 전체 URL을 지정하세요.
