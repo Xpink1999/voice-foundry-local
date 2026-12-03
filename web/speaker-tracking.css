@@ -1,17 +1,170 @@
-/* Recording workspace. Shared theme tokens keep light and dark behavior aligned. */
-.speaker-tracking{margin-block:20px;padding-block:8px}
-.tracking-tools{margin-block:12px 24px}.tracking-tools>summary{font-size:14px;color:var(--muted)}.tracking-tools[open]>summary{margin-bottom:24px}
-.tracking-heading{display:flex;align-items:start;justify-content:space-between;flex-wrap:wrap;gap:16px}.tracking-heading h2{margin:0;font-size:22px}.tracking-heading p{margin:8px 0 0;max-width:65ch;overflow-wrap:anywhere}.tracking-heading details{max-width:480px}
-.tracking-summary{margin-block:16px;font-variant-numeric:tabular-nums}
-.tracking-tabs{display:flex;gap:24px;border-bottom:1px solid var(--line)}.tracking-tabs button{flex:none;display:flex;gap:12px;align-items:center;border:0;border-radius:0;background:none;padding:12px 0;color:var(--muted);border-bottom:2px solid transparent}.tracking-tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:currentColor}.tracking-tabs span{font-size:13px;font-variant-numeric:tabular-nums}
-.tracking-rename{margin-top:12px}.tracking-rename summary{cursor:pointer;font-size:13px;color:var(--muted)}.tracking-name-form{display:flex;align-items:end;gap:12px;max-width:640px}.tracking-name-form label{flex:1;min-width:0}
-.tracking-list-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-block:12px}.tracking-list-toolbar label{display:flex;align-items:center;gap:10px;margin:0}.tracking-list-toolbar select{margin:0;width:180px}
-.tracking-selection{position:sticky;top:12px;display:flex;align-items:center;flex-wrap:wrap;gap:12px;background:var(--surface-soft);padding:12px;margin-block:12px;border-radius:12px;z-index:2}.tracking-selection [data-selection]{margin-right:auto}
-.tracking-clips{display:block}.tracking-clip{min-width:0;padding-block:14px;border-bottom:1px solid var(--line)}.tracking-clip .checkbox{margin:0;min-height:28px;font-size:14px;align-items:flex-start;line-height:1.6;overflow-wrap:anywhere}.tracking-clip .checkbox input{flex:none;margin-top:5px}.tracking-row-title{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.tracking-row-title strong{font-weight:500}.tracking-clip-meta{display:flex;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:13px;line-height:1.6;font-variant-numeric:tabular-nums}.tracking-clip.current-issue{background:var(--surface-soft);outline:2px solid var(--focus);outline-offset:6px}
-.tracking-row-player{display:flex;align-items:center;flex-wrap:wrap;gap:16px;min-width:0}.speaker-tracking audio{width:100%;display:block;margin-block:12px}.tracking-row-player audio{flex:1 1 300px;max-width:none;margin-block:8px}
-.tracking-clip details form{display:grid;gap:12px;max-width:520px;margin-block:16px}.tracking-clip details form label{margin:0}
-.tracking-compose{margin-top:24px}.tracking-compose input:not([type=checkbox]){max-width:480px}.tracking-evidence{margin-top:24px}.tracking-evidence p{overflow-wrap:anywhere}.tracking-assembly{padding:24px;background:var(--surface-soft);border-radius:12px;margin-top:24px}
-.reference-handoff{margin-top:24px;max-width:760px}.reference-handoff h2{margin-bottom:12px}.reference-handoff label{margin-block:16px}.reference-handoff fieldset{border:0;padding:0;margin:20px 0}.reference-handoff .actions{display:flex;flex-wrap:wrap;gap:12px}
-@media(max-width:760px){.tracking-selection{position:static}.tracking-selection [data-selection]{flex-basis:100%}.tracking-name-form{flex-wrap:wrap}.tracking-name-form label{flex-basis:100%}.tracking-heading>details{max-width:100%}.tracking-row-title{gap:8px}.tracking-list-toolbar{align-items:center;gap:12px}.tracking-list-toolbar label{flex-wrap:wrap}.tracking-tabs{gap:12px}.tracking-tabs button{flex:1 1 0%;min-width:0;display:block;white-space:normal;overflow-wrap:anywhere;text-align:left;min-height:44px}.tracking-tabs button span{display:block;margin-top:4px}.tracking-clip button,.tracking-selection button,.tracking-clips .checkbox{min-height:44px}}
+/* ==========================================================================
+   Voice Foundry · Multi-Speaker Tracking & Audio Restoration Workspace
+   ========================================================================== */
 
-.tracking-list-toolbar>div{display:flex;gap:16px;flex-wrap:wrap}.tracking-evidence li{margin-block:10px}
+.speaker-tracking {
+  margin-block: 16px;
+}
+
+.tracking-tools {
+  margin-block: 12px 20px;
+}
+
+.tracking-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.tracking-heading h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.tracking-summary {
+  margin-block: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tracking-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tracking-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  color: var(--muted);
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  font-weight: 550;
+}
+
+.tracking-tabs button[aria-selected="true"] {
+  background: var(--selected);
+  border-color: var(--primary-bg);
+  color: var(--accent-text);
+  font-weight: 650;
+}
+
+.tracking-name-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  max-width: 560px;
+}
+
+.tracking-name-form label {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.tracking-list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block: 14px;
+}
+
+.tracking-list-toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.tracking-list-toolbar select {
+  width: 170px;
+  margin: 0;
+}
+
+.tracking-selection {
+  position: sticky;
+  top: 72px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 16px;
+  margin-block: 12px;
+  border-radius: 10px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+}
+
+.tracking-selection [data-selection] {
+  margin-right: auto;
+  font-weight: 600;
+}
+
+.tracking-clip {
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+
+.tracking-clip.current-issue {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 2px var(--green-soft);
+}
+
+.tracking-row-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.tracking-clip-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tracking-row-player {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.tracking-row-player audio {
+  flex: 1 1 280px;
+}
+
+.tracking-assembly,
+.reference-handoff {
+  margin-top: 18px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--white);
+  border: 1px solid var(--primary-bg);
+  box-shadow: var(--shadow-md);
+}
+
+.reference-handoff .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}

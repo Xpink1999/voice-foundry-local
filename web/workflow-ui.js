@@ -4,7 +4,7 @@
   const draftKey = 'voice-foundry-work-draft', maxDraftBytes = 400000;
   const fields = ['gen-title','gen-text','gen-style','gen-seed','gen-project','gen-voice','gen-language','gen-candidates','gen-reference','gen-clone-mode',
     'batch-text','batch-project','batch-voice','batch-candidates','batch-clone-mode','batch-reference','batch-engine','batch-language','batch-style','batch-seed','design-description','design-text','design-count','design-engine',
-    'lf-title','lf-project','lf-voice','lf-style','lf-encoding','lf-clone-mode','lf-reference','lf-engine','lf-language','lf-seed',
+    'lf-title','lf-paste-text','lf-project','lf-voice','lf-style','lf-encoding','lf-clone-mode','lf-reference','lf-engine','lf-language','lf-seed',
     'review-project','review-status','review-search','voice-search','voice-scope','task-project','task-status','task-archive-view'];
   const defaults = Object.fromEntries(fields.map(id => [id, $(id)?.value || '']));
   let ready = false, applying = false, restoring = false, savedDraft = null, saveTimer, routeTimer, draftWarning = false, routeWritePending = false;
@@ -27,7 +27,7 @@
   }
   function restoreDraft() {
     if (!savedDraft) return;
-    const restoredText = ['gen-title','gen-text','gen-style','batch-text','design-description','lf-title','lf-style'].some(id => savedDraft.values[id]?.trim());
+    const restoredText = ['gen-title','gen-text','gen-style','batch-text','design-description','lf-title','lf-paste-text','lf-style'].some(id => savedDraft.values[id]?.trim());
     const changed = Object.entries(savedDraft.values).some(([id,value]) => $(id) && String(value) !== String($(id).value));
     if (!changed && !savedDraft.selection?.length && !Object.keys(savedDraft.batchRoles || {}).length) {savedDraft = null; return;}
     restoring = true;

@@ -42,7 +42,7 @@
     return JSON.stringify([state.exports, state.results.map(result => [result.id, result.title, result.project_id, result.deleted_at]), state.projects.map(project => [project.id, project.name, project.deleted_at])]);
   }
   renderExports = function () {
-    if(setup&&state.ready&&!initialized){initialized=true;setup.open=!state.exports.length&&!!state.selected.size;}
+    if(setup&&state.ready&&!initialized){initialized=true;setup.open=true;}
     for (const details of list.querySelectorAll('details[data-export-contents]')) {
       if (details.open) expanded.add(details.dataset.exportContents); else expanded.delete(details.dataset.exportContents);
     }

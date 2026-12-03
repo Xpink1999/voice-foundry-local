@@ -1,0 +1,500 @@
+/* ==========================================================================
+   Voice Foundry · Flagship Visual FX, Glassmorphism & Motion Choreography
+   Linear / Raycast / macOS Sequoia inspired tactile surfaces & GPU transitions.
+   ========================================================================== */
+
+:root {
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --glass-header: rgba(243, 245, 248, 0.76);
+  --glass-surface: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --aura-1: rgba(13, 110, 87, 0.085);
+  --aura-2: rgba(56, 189, 248, 0.065);
+  --aura-active: rgba(16, 185, 129, 0.14);
+  --spotlight-fill: rgba(13, 110, 87, 0.055);
+  --spotlight-ring: rgba(13, 110, 87, 0.28);
+  --glider-shadow: 0 2px 8px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+:root[data-theme="dark"] {
+  --glass-header: rgba(11, 15, 20, 0.74);
+  --glass-surface: rgba(21, 28, 38, 0.84);
+  --glass-border: rgba(255, 255, 255, 0.075);
+  --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --aura-1: rgba(45, 212, 160, 0.11);
+  --aura-2: rgba(56, 189, 248, 0.075);
+  --aura-active: rgba(52, 211, 153, 0.19);
+  --spotlight-fill: rgba(52, 211, 153, 0.07);
+  --spotlight-ring: rgba(52, 211, 153, 0.34);
+  --glider-shadow: 0 4px 14px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+/* 1. Ambient Studio Aurora Mesh (Breathing Atmospheric Depth) */
+main {
+  position: relative;
+  isolation: isolate;
+}
+
+main::before {
+  content: "";
+  position: fixed;
+  top: -120px;
+  left: var(--rail);
+  right: 0;
+  height: 420px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(58% 68% at 22% 12%, var(--aura-1), transparent 72%),
+    radial-gradient(48% 58% at 78% 6%, var(--aura-2), transparent 70%);
+  transition: opacity 0.6s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+  animation: aurora-drift 16s ease-in-out infinite alternate;
+}
+
+body.audio-playing main::before,
+body.studio-generating main::before {
+  background:
+    radial-gradient(64% 78% at 26% 15%, var(--aura-active), transparent 74%),
+    radial-gradient(52% 64% at 76% 10%, var(--aura-2), transparent 72%);
+}
+
+@keyframes aurora-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(1.5%, 10px, 0) scale(1.04); }
+}
+
+/* 2. Machined Glass Surfaces & Specular Hairlines */
+main > header {
+  background: var(--glass-header);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  box-shadow: 0 1px 0 var(--glass-border);
+}
+
+.sidebar {
+  box-shadow: inset -1px 0 0 var(--glass-border);
+}
+
+.panel,
+.voice-card,
+.result-card,
+.job-row,
+.lf-book-row,
+.studio-submitbar,
+.studio-live-dock {
+  position: relative;
+  box-shadow: var(--specular-top), 0 2px 6px var(--shadow);
+  transition:
+    transform 0.24s var(--ease-spring),
+    border-color 0.22s var(--ease-snappy),
+    box-shadow 0.26s var(--ease-spring),
+    background-color 0.2s ease;
+}
+
+/* Interactive Card Micro-Lift & Cursor Spotlight Glow */
+.voice-card,
+.result-card,
+.studio-take-card,
+.lf-book-row,
+.reference-clip {
+  overflow: hidden;
+}
+
+.voice-card::after,
+.result-card::after,
+.studio-take-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+    var(--spotlight-fill),
+    transparent 70%
+  );
+  transition: opacity 0.28s ease;
+}
+
+.voice-card:hover::after,
+.result-card:hover::after,
+.studio-take-card:hover::after {
+  opacity: 1;
+}
+
+.voice-card:hover,
+.result-card:hover,
+.studio-take-card:hover,
+.lf-book-row:hover {
+  transform: translateY(-2px);
+  border-color: var(--spotlight-ring);
+  box-shadow: var(--specular-top), var(--shadow-md);
+}
+
+.job-row:hover {
+  transform: translateY(-1px);
+  border-color: var(--soft-border);
+  box-shadow: var(--specular-top), var(--shadow-md);
+}
+
+/* 3. Spring-Physics Segmented Pill Gliders */
+.hub-switcher,
+.voice-workspace-tabs {
+  position: relative;
+  isolation: isolate;
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 2px var(--shadow);
+}
+
+.hub-switcher button,
+.voice-workspace-tabs button {
+  position: relative;
+  z-index: 1;
+  transition: color 0.2s var(--ease-snappy), transform 0.16s var(--ease-spring);
+}
+
+.hub-switcher.has-glider button[aria-current],
+.hub-switcher.has-glider button.active,
+.voice-workspace-tabs.has-glider button[aria-selected="true"] {
+  background: transparent;
+  box-shadow: none;
+}
+
+.segmented-glider {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  height: calc(100% - 8px);
+  border-radius: 8px;
+  background: var(--white);
+  box-shadow: var(--glider-shadow);
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform, width;
+}
+
+/* 4. Primary Button Specular Sheen Sweep & Tactile Press */
+.primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 2px 8px rgba(13, 110, 87, 0.24);
+  transition:
+    transform 0.18s var(--ease-spring),
+    background-color 0.18s ease,
+    box-shadow 0.22s var(--ease-spring);
+}
+
+:root[data-theme="dark"] .primary {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 2px 12px rgba(45, 212, 160, 0.22);
+}
+
+.primary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -110%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.26) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.55s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.primary:hover:not(:disabled)::before {
+  left: 145%;
+}
+
+.primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 6px 18px rgba(13, 110, 87, 0.3);
+}
+
+.primary:active:not(:disabled) {
+  transform: translateY(0) scale(0.982);
+}
+
+.voice-chip {
+  transition:
+    transform 0.18s var(--ease-spring),
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.voice-chip:hover {
+  transform: translateY(-1px);
+}
+
+.voice-chip.active {
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+/* 5. Living 3D Sonic Orb & Concentric Acoustic Ripples */
+.voice-orb {
+  position: relative;
+  background:
+    radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.55), transparent 55%),
+    linear-gradient(135deg, var(--green-soft), var(--selected));
+  border: 1px solid var(--spotlight-ring);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.5),
+    0 3px 10px var(--shadow);
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-spring);
+}
+
+:root[data-theme="dark"] .voice-orb {
+  background:
+    radial-gradient(circle at 30% 28%, rgba(52, 211, 153, 0.35), transparent 58%),
+    linear-gradient(135deg, #15382e, #0f241f);
+}
+
+.voice-card:hover .voice-orb,
+.voice-preview:hover .voice-orb {
+  transform: scale(1.06) rotate(-2deg);
+}
+
+body.audio-playing #voice-preview .voice-orb {
+  animation: orb-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes orb-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--aura-active), inset 0 1px 2px rgba(255, 255, 255, 0.4); }
+  50% { box-shadow: 0 0 0 7px transparent, inset 0 1px 2px rgba(255, 255, 255, 0.6); }
+}
+
+/* 6. Luminous AI Inference Shimmer Beam (Active Generation State) */
+.studio-live-job,
+form[aria-busy="true"].studio-grid .editor-panel {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--primary-bg);
+}
+
+.studio-live-job::after,
+form[aria-busy="true"].studio-grid .editor-panel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 60%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--primary-bg), #38bdf8, transparent);
+  animation: inference-beam 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes inference-beam {
+  0% { left: -60%; }
+  100% { left: 110%; }
+}
+
+/* 7. Frosted Global Audio Transport Bar & Live 5-Bar Equalizer */
+.global-player-bar {
+  background: var(--glass-surface);
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  box-shadow:
+    inset 0 1px 0 var(--glass-border),
+    0 -10px 32px var(--shadow);
+  animation: transport-rise 0.34s var(--ease-spring) both;
+}
+
+@keyframes transport-rise {
+  from { opacity: 0; transform: translateY(100%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.gp-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2.5px;
+  width: 18px;
+  height: 16px;
+}
+
+.gp-eq i {
+  display: block;
+  width: 2.5px;
+  height: 4px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: height 0.2s ease;
+}
+
+body.audio-playing .gp-eq i:nth-child(1) { animation: eq-bounce 0.72s ease-in-out infinite 0.0s; }
+body.audio-playing .gp-eq i:nth-child(2) { animation: eq-bounce 0.64s ease-in-out infinite 0.14s; }
+body.audio-playing .gp-eq i:nth-child(3) { animation: eq-bounce 0.82s ease-in-out infinite 0.06s; }
+body.audio-playing .gp-eq i:nth-child(4) { animation: eq-bounce 0.68s ease-in-out infinite 0.22s; }
+
+@keyframes eq-bounce {
+  0%, 100% { height: 4px; }
+  50% { height: 15px; }
+}
+
+/* 8. View Transitions API & Dialog / Popover Choreography */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.22s;
+  animation-timing-function: var(--ease-spring);
+}
+
+.page.active {
+  animation: workspace-stage-in 0.28s var(--ease-spring) both;
+}
+
+.voice-workspace-pane:not([hidden]) {
+  animation: pane-stage-in 0.25s var(--ease-spring) both;
+}
+
+@keyframes workspace-stage-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.994);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes pane-stage-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+dialog[open] {
+  animation: dialog-spring-in 0.26s var(--ease-spring) both;
+}
+
+dialog[open]::backdrop {
+  animation: backdrop-fade-in 0.22s ease both;
+}
+
+@keyframes dialog-spring-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes backdrop-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.card-more-menu[open] .card-more-popover,
+.review-more-actions[open] > div {
+  animation: popover-spring-in 0.18s var(--ease-spring) both;
+}
+
+@keyframes popover-spring-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+#toast:not([hidden]) {
+  animation: toast-pop 0.28s var(--ease-spring) both;
+}
+
+@keyframes toast-pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+/* Dropzone Magnetic Hover Pulse */
+.drop-zone:hover > .ui-icon,
+.drop-zone.dragging > .ui-icon {
+  transform: translateY(-3px) scale(1.08);
+  transition: transform 0.24s var(--ease-spring);
+}
+
+/* Status Dot Subtle Live Pulse */
+.status-dot:not(.offline) {
+  animation: status-breathe 3.2s ease-in-out infinite;
+}
+
+@keyframes status-breathe {
+  0%, 100% { box-shadow: 0 0 0 3px var(--success-bg); }
+  50% { box-shadow: 0 0 0 5px var(--success-bg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main::before,
+  .page.active,
+  .voice-workspace-pane:not([hidden]),
+  dialog[open],
+  #toast:not([hidden]),
+  .global-player-bar,
+  .status-dot,
+  body.audio-playing .gp-eq i {
+    animation: none !important;
+  }
+  .segmented-glider {
+    display: none !important;
+  }
+}
+
+/* 9. Circular Ripple View-Transition on Light <-> Dark Theme Switch */
+html.theme-transitioning::view-transition-old(root),
+html.theme-transitioning::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html.theme-transitioning::view-transition-old(root) {
+  z-index: 1;
+}
+html.theme-transitioning::view-transition-new(root) {
+  z-index: 999;
+}
+
+/* 10. Live Harmonic Sonic Wave Visualizer inside Studio Voice Card */
+.sonic-wave-canvas {
+  width: 68px;
+  height: 28px;
+  flex: 0 0 68px;
+  display: block;
+  opacity: 0.85;
+  pointer-events: none;
+}

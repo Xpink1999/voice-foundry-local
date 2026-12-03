@@ -12,26 +12,28 @@ The interface language applies to system defaults, processing progress and valid
 
 ## Find a workspace
 
-| Navigation group | Workspaces |
+| Workspace | Use it for |
 | --- | --- |
-| Create | Generate, Voice design & library, Batch narration, Long-form narration |
-| Production | Task queue, Listen & review, Exports |
-| Resources | Projects, Asset management, Models & settings |
+| Voice Studio | Single Script, Multi-Role Batch, Long-form Book |
+| Voice Lab | Voice library, Create voice, Design a voice from text, Reference clips, Audio processing |
+| Review & Delivery | Job Queue, Audition & Review, Exports |
+| Projects & Trash | Projects and asset management |
+| Models & settings | Model status, runtime settings and backups |
 
-On narrow screens, open the top-left menu for the full navigation. The voice workspace keeps three main entries.
+On narrow screens, open the top-left menu. Switch between subpages at the top of each workspace.
 
 ## Generate a line
 
 1. In Generate, enter text. Title, project and speech language are optional.
 2. Choose a saved voice or describe a voice and its delivery. You can design a voice without a recording.
 3. Expand Generation options for candidate count or a fixed seed. When references exist, Reference & cloning lets you select a clip and mode. Hi-Fi needs an accurate, corrected transcript and does not use extra delivery instructions.
-4. Select Generate. Follow progress in Task queue, then open Listen & review.
+4. Select Generate. Progress and candidates appear below the editor, ready for playback.
 
 Pace, emotion and style are approximate controls. A successful generation still needs review.
 
 ## Listen, approve and export
 
-Play a candidate and choose Approve after listening. Confirm that you have listened and add an optional note. You can approve and keep comparing, or choose Approve and prepare export.
+Play a candidate in the studio, confirm that you listened, then approve it. Choose a format and select Export package. Download the matching ZIP when it is ready. The player at the bottom offers playback, seeking, speed and access to the review dialog. For batch review or past exports, open Review & Delivery.
 
 Select audio to show its comparison, review and export actions. Once every selected item is approved, choose a format and Export selected approved audio. The download link appears on the same page. Advanced export settings provides sample rate, channels, naming and draft packages. Drafts carry a DRAFT label and do not change review status.
 
@@ -39,20 +41,22 @@ Continuous comparison plays every selected item, including selections on other p
 
 ## Create and reuse voices
 
-The voice workspace has three entries: Create voice, Voice library and Reference clips.
+Voice Lab has five entries.
 
-- Create voice: upload recordings to organize speakers and clips, or design a voice with text. Saved recordings can be processed without uploading again.
+- Create voice: organize speakers and reference clips from recordings.
+- Design a voice from text: generate candidates from a description.
+- Audio processing: separate voices, reduce noise or remove music from an existing recording.
 - Voice library: listen, edit and reuse voices; manage default and scene references.
 - Reference clips: search, name and annotate clips, then set up a voice and start narration.
 
 Candidates use one checkbox selection. After saving, create a voice, add to an existing voice, or keep clips only. Choose the default when creating a voice. Composite references require explicit same-speaker selection, checks and listening confirmation. Listening assemblies never become clone references automatically. See the [reference and narration workflow](WORKFLOW_GUIDE.en.md).
 
-![Speaker clips with synthetic test data](images/reference-en.jpg)
+![Reference clip library](images/reference-en.jpg)
 
 
 ## Batch and long-form work
 
-Use Batch narration for separate lines, one per row. Check the voice and text preview before submitting. Use Long-form narration for a whole file. Existing works appear first; expand the import section to add one. Check chapters and segments, try one chapter, then continue the book. Pause generation when you need to stop computation; reopen the same work to resume.
+Use Multi-Role Batch or Long-form Book at the top of Voice Studio to carry over text and voice settings. Enter one line per row for batches and check the role preview before submitting. For long-form work, upload TXT or Markdown or paste text directly. Generate, pause and resume by chapter.
 
 Listen, review and export chapters inside the work. Chapter reviews are separate from the regular candidate list. See [long-form narration](LONGFORM.en.md).
 
