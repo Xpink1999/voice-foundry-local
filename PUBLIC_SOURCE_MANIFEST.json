@@ -168,23 +168,23 @@
     },
     {
       "path": "docs/MAINTENANCE.en.md",
-      "bytes": 8195,
-      "sha256": "2969d52f23c5325ce1b46537601bef775b1d3d13c8dedc500b6d1a71d6aaac15"
+      "bytes": 8358,
+      "sha256": "bebd8ba601f2340de4d2c3ca7c7939c56e374204b3c37c45ab779bdd2793d6f5"
     },
     {
       "path": "docs/MAINTENANCE.ja.md",
-      "bytes": 9562,
-      "sha256": "b41fcecbc94cb95fb58853c299405746e20fd9df6c2e870e2cc088432196a127"
+      "bytes": 9760,
+      "sha256": "a63aaa2a48a5ab30918f966bd28a00af2e0afc8eb66cc38a91d6e5b535e0f1f5"
     },
     {
       "path": "docs/MAINTENANCE.ko.md",
-      "bytes": 9384,
-      "sha256": "653d22e9ee8d5b2e5c2dcd7fb4f43278f688469108c35a4b1b42d3e07556e1a6"
+      "bytes": 9575,
+      "sha256": "c2e2b4bde1d4f6e91a573e402d1e1bdb609e8ebf398444375b86752a37052ce5"
     },
     {
       "path": "docs/MAINTENANCE.md",
-      "bytes": 7224,
-      "sha256": "63457c6d484063645b57e171a08d0d0e5757ac456e3491b22716e0bd2ab4356c"
+      "bytes": 7389,
+      "sha256": "c0a7711194b9db8d336df5becec26696ef10055037dace9536aff3d7c507e7f5"
     },
     {
       "path": "docs/MODULES.md",
@@ -1698,13 +1698,13 @@
     },
     {
       "path": "src/voice_platform/api.py",
-      "bytes": 33019,
-      "sha256": "868afef6d11f244f27d39231f21aa5f567ac0bb6a3747558c091ffd4391b7537"
+      "bytes": 33376,
+      "sha256": "3d89ca7a10c85c79c84265feea282318680f33b602cef5dea74dfd6f8090619a"
     },
     {
       "path": "src/voice_platform/assets.py",
-      "bytes": 13910,
-      "sha256": "f7059f01150a83806e8e8f7b5a9b5fb45c6d8f3fab7b6be2df3d10bd54d7bb2b"
+      "bytes": 16079,
+      "sha256": "68abdfe9f96748d835c2915a286d328646c52b2e4d0818c341c86b951317bc82"
     },
     {
       "path": "src/voice_platform/audio.py",
@@ -1813,8 +1813,8 @@
     },
     {
       "path": "src/voice_platform/schemas.py",
-      "bytes": 8463,
-      "sha256": "d6016a8f12555078a3df4450a3c36ec2525e58b923b1a88f24cd92b03c781a6e"
+      "bytes": 8802,
+      "sha256": "952fd41c91dc9f111b613f768ad5c8157d782e50bc657e5fa8efe2067c6c6aae"
     },
     {
       "path": "src/voice_platform/server.py",
@@ -1925,6 +1925,11 @@
       "path": "tests/test_archive.py",
       "bytes": 5705,
       "sha256": "3b1caf27a1d4a3e470dacf92b3ede79962b29ed7bb35d04007f8125a9742b786"
+    },
+    {
+      "path": "tests/test_asset_purge.py",
+      "bytes": 2800,
+      "sha256": "805ce23b0f38dfa46c16316ed15e8c7f7f9e0aaabf085310af39988f9f6690ec"
     },
     {
       "path": "tests/test_assets.py",
@@ -2053,8 +2058,8 @@
     },
     {
       "path": "web/assets-ui.js",
-      "bytes": 15606,
-      "sha256": "c426970d0131d5806ae1726353ca38c13acfa1e4eafc8b9b0cc2d3960ed414b0"
+      "bytes": 19553,
+      "sha256": "f3a16643c320a1ad88c418f3e706c453966a6789527c8130364b37f6f9ea32cf"
     },
     {
       "path": "web/batch-ui.js",
@@ -2089,7 +2094,7 @@
     {
       "path": "web/index.html",
       "bytes": 32814,
-      "sha256": "f8c1a929edddfd2d65146edba4d6a45cf5cd0095c936e8625d81e7569b096fbb"
+      "sha256": "102f9c3fceaa297935f1f0485f9f5d7532cd81a8773b0afd71d9b9498e0bf4d6"
     },
     {
       "path": "web/jobs-ui.js",
@@ -2098,23 +2103,23 @@
     },
     {
       "path": "web/locales/en.json",
-      "bytes": 113477,
-      "sha256": "ca71d895862ba5d4e131817d23aa24619e44ef67b272990402099b424ee5c637"
+      "bytes": 114144,
+      "sha256": "778cc6430c3d1bd463e795d4aa38133c810c5281ee769c75317f8f160285f336"
     },
     {
       "path": "web/locales/ja.json",
-      "bytes": 131217,
-      "sha256": "9d773dad3d62e0bc672a48972ec207d289d60853586c1d79bc7f7f3d5ba7796e"
+      "bytes": 131976,
+      "sha256": "8083660c9a994189aa6d75d1da22f41ff91a5d773ea5207f27bfd25e2cd4a923"
     },
     {
       "path": "web/locales/ko.json",
-      "bytes": 127624,
-      "sha256": "be536a3c0de9e2bddbd9d69f77558740bbf0c22ddd9c739d3a45e5bd2c805ee8"
+      "bytes": 128376,
+      "sha256": "a19187443f6f57a3da61874d32a9818811a47531400a47f96dad824300b337c1"
     },
     {
       "path": "web/locales/zh-CN.json",
-      "bytes": 109855,
-      "sha256": "203e641ac81bd857c77c73fb9e60404e8b4d98dee2ed4080204d7bb1e6c617f2"
+      "bytes": 110495,
+      "sha256": "3e133e731b506df44283d96f198ebdd27b70a3f0bcee541342c1daea7763cfa5"
     },
     {
       "path": "web/longform-issues-ui.js",
@@ -2208,8 +2213,8 @@
     },
     {
       "path": "web/translations.js",
-      "bytes": 458270,
-      "sha256": "926535ab9de319e12e0f91613863520c4c7d02a31f5bd6ee0653e9828effc91f"
+      "bytes": 460960,
+      "sha256": "a95c1f2ccc9fcdc31c43b764e3bec3bb8b7355f5780dbd08786b578d6038dc39"
     },
     {
       "path": "web/voice-workspace.js",

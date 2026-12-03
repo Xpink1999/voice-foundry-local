@@ -1,6 +1,7 @@
-"""Recoverable asset deletion. Files and frozen provenance remain intact."""
+"""Asset deletion and recovery. Files and frozen provenance remain intact."""
 import json
 from collections import Counter
+from hashlib import sha256
 from .store import now,uid
 
 KINDS={'projects':'项目','voices':'人物音色','voice_versions':'音色历史版本','references':'参考片段','recordings':'参考录音','jobs':'生成任务','results':'试听结果','exports':'导出记录','audio_processing':'音频处理','reference_comparisons':'参考对比','longform_books':'长文作品','longform_chapters':'长文章节','longform_segments':'长文分段','longform_exports':'长文导出'}
@@ -152,3 +153,44 @@ class Assets:
         # Parent books precede their chapter/segment entries.
         items.sort(key=lambda x:0 if x['kind']=='longform_books' else 1)
         return self.restore(items)
+
+    def _trash_selection(self, db, kind, ids):
+        self.validate(kind)
+        query = 'SELECT id,batch_id,name FROM asset_trash WHERE kind=?'
+        args = [kind]
+        if ids is not None:
+            marks = ','.join('?' for _ in ids)
+            query += f' AND id IN ({marks})'
+            args.extend(ids)
+        rows = db.execute(query + ' ORDER BY id', args).fetchall()
+        if ids is not None and len(rows) != len(set(ids)):
+            raise ValueError('回收站内容已变更，请刷新后重新选择。')
+        return rows
+
+    @staticmethod
+    def _trash_revision(rows):
+        return sha256(json.dumps([(identity, batch) for identity, batch, _ in rows]).encode()).hexdigest()
+
+    def purge_preview(self, kind, ids=None):
+        with self.store.connect() as db:
+            rows = self._trash_selection(db, kind, ids)
+        return dict(total=len(rows), revision=self._trash_revision(rows),
+                    items=[dict(kind=kind, id=identity, name=name) for identity, _, name in rows[:20]])
+
+    def purge(self, kind, ids, revision):
+        with self.store.lock, self.store.connect() as db:
+            db.execute('BEGIN IMMEDIATE')
+            rows = self._trash_selection(db, kind, ids)
+            if self._trash_revision(rows) != revision:
+                raise ValueError('回收站内容已变更，请刷新后重新选择。')
+            # Keep the deleted state and provenance. Removing the recovery entry
+            # permanently excludes this asset from both restore actions.
+            if kind == 'longform_segments':
+                for identity, batch, _ in rows:
+                    book, number = identity.rsplit(':', 1)
+                    # Restoring a chapter restores segments from its original batch.
+                    db.execute('UPDATE lf_segments SET deleted_batch=? WHERE book_id=? AND no=?',
+                               ('purged:' + batch, book, int(number)))
+            db.executemany('DELETE FROM asset_trash WHERE kind=? AND id=?',
+                           ((kind, identity) for identity, _, _ in rows))
+        return dict(purged=len(rows), recoverable=False)

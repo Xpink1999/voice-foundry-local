@@ -13,7 +13,7 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from .config import load_config, ROOT, installation_id
 from .schemas import ProjectInput, VoiceInput, GenerationInput, BatchInput, ReviewInput, ExportInput, SettingsInput,SaveClipsInput,TranscriptInput,CompareReferencesInput,ArchiveJobsInput,ProcessingInput,ResultRecordingInput,OutputRecordingInput,ReferenceVoiceInput
-from .schemas import LongformImportRetry,LongformAction,LongformExportInput,AssetBatch,ReviewBatch
+from .schemas import LongformImportRetry,LongformAction,LongformExportInput,AssetBatch,ReviewBatch,TrashSelection,TrashPurge
 from .schemas import ReferenceMetadataInput
 from .schemas import TrackedSpeakerInput,TrackedClipsInput,AssembleClipsInput
 from .schemas import RegenerationInput,LongformRegenerationInput,UseAttemptInput
@@ -222,6 +222,14 @@ def create_app(config=None):
 
     @app.post('/api/v1/assets/restore-batch/{identity}')
     def restore_asset_batch(identity:str):return platform.assets.restore_batch(identity)
+
+    @app.post('/api/v1/assets/purge-preview')
+    def purge_preview(request: TrashSelection):
+        return platform.assets.purge_preview(request.kind, request.ids)
+
+    @app.post('/api/v1/assets/purge')
+    def purge_assets(request: TrashPurge):
+        return platform.assets.purge(request.kind, request.ids, request.revision)
 
     @app.post('/api/v1/results/review-batch')
     def review_result_batch(request:ReviewBatch):return platform.review_batch(request)

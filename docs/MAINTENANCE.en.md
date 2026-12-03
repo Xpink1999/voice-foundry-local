@@ -54,7 +54,7 @@ Finished jobs archive after 7 days by default. Set `task_archive_after_days=0` t
 
 Archiving keeps audio and approvals and does not free disk space. Restoration restarts the archive timer. Retrying an archived job creates an unarchived task. Original job UUIDs still retrieve historical results and events.
 
-The recycle bin also keeps files on disk. Deleting or restoring long-form chapters/segments recalculates counts and requires affected chapters to be reviewed again. Batch restoration preserves relationships. Restoring a chapter does not restore segments individually deleted earlier. There is no irreversible empty-bin action.
+The recycle bin also keeps files on disk. Deleting or restoring long-form chapters/segments recalculates counts and requires affected chapters to be reviewed again. Batch restoration preserves relationships. Restoring a chapter does not restore segments individually deleted earlier. In the recycle bin, restore selected items, permanently remove them, or empty the entire current category. Permanently removed items cannot be restored in the app. Source files and provenance stay on disk.
 
 ## Troubleshooting
 

@@ -206,5 +206,13 @@ class AssetBatch(StrictModel):
     items: list[AssetItem] = Field(min_length=1,max_length=200)
     cascade: bool = True
 
+class TrashSelection(StrictModel):
+    kind: str = Field(min_length=1, max_length=40)
+    # Omit IDs to select the entire category, including rows beyond the current page.
+    ids: list[str] | None = Field(default=None, min_length=1, max_length=200)
+
+class TrashPurge(TrashSelection):
+    revision: str = Field(pattern=r'^[a-f0-9]{64}$')
+
 class ReviewBatch(ReviewInput):
     result_ids: list[str] = Field(min_length=1,max_length=200)
